@@ -91,7 +91,7 @@ ninja -C build
 
 ## Tests
 
-The Astrocade's BIOS and games aren't in this repository. Name your own
+The Astrocade's BIOS and games aren't in this repository. Name yours
 with `ASTRO_BIOS` (`astro.bin`, or MAME's `astrocde.zip`) and
 `ASTRO_GAME` (a cartridge's `.bin`):
 
