@@ -1,0 +1,33 @@
+# astrocde.desc -- the Bally Astrocade (MAME's astrocde) for tools/mame-compare:
+# the screen RAM, the data chip's registers and the Z80's, a frame at a time
+system astrocde
+magic ASFR
+frames 600
+pixevery 60
+screen :screen
+
+range "screen RAM" :maincpu program 0x4000 0x4fff
+item "colours" : m_colors 0 7
+item "split, border" : m_colorsplit 0 0
+item "bgdata" : m_bgdata 0 0
+item "vblank line" : m_vblank 0 0
+item "mode" : m_video_mode 0 0
+item "int enable" : m_interrupt_enabl 0 0
+item "int vector" : m_interrupt_vector 0 0
+item "int line" : m_interrupt_scanline 0 0
+regs "Z80" :maincpu PC:2 SP:2 AF:2 BC:2 DE:2 HL:2 IX:2 IY:2
+
+# the script's names: the hand controllers (01 up, 02 down, 04 left,
+# 08 right, 10 the trigger), their knobs (the value), the keypad's
+# columns (bits 0-5 the rows, top to bottom)
+input p1 :ctrl1:joy:HANDLE 01 02 04 08 10
+input knob1 :ctrl1:joy:KNOB ff
+input p2 :ctrl2:joy:HANDLE 01 02 04 08 10
+input knob2 :ctrl2:joy:KNOB ff
+input kp0 :KEYPAD0 01 02 04 08 10 20
+input kp1 :KEYPAD1 01 02 04 08 10 20
+input kp2 :KEYPAD2 01 02 04 08 10 20
+input kp3 :KEYPAD3 01 02 04 08 10 20
+
+# every I/O write: the data chip's registers (00-0F), the sound (10-18), the expander (19)
+tap io :maincpu io 0x0000 0xffff
