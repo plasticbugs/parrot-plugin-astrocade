@@ -13,6 +13,11 @@
 
 #include "z80/z80.h"
 
+// Strict C on Linux and Windows leaves M_PI out of math.h
+#ifndef M_PI
+#define M_PI 3.14159265358979323846
+#endif
+
 #if defined(PICO_ON_DEVICE) && PICO_ON_DEVICE
 #define ASTRO_HOT __attribute__((section(".time_critical.astro")))
 #else
